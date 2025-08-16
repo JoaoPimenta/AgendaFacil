@@ -48,7 +48,7 @@ public class TokenService {
     }
 
     private Instant generateExpirationDate(){
-        return LocalDateTime.now().plusMinutes(10).toInstant(ZoneOffset.of("-3horas"));
+        return LocalDateTime.now().plusMinutes(10).toInstant(ZoneOffset.of(""));
     }
 
 }
