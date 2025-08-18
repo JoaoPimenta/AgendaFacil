@@ -1,12 +1,13 @@
 package com.example.agenda_facil_api.controller;
 
-import com.example.agenda_facil_api.entity.user.User;
-import com.example.agenda_facil_api.repository.UserRepository;
+import com.example.agenda_facil_api.infrastructure.entity.User;
+import com.example.agenda_facil_api.infrastructure.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/users") // todas as rotas vão começar com /usuarios
@@ -23,8 +24,8 @@ public class Controlador {
 
 
     @GetMapping("/{id}")
-    public Optional<User> buscarUsuario(@PathVariable Long id) {
-        return userRepository.findById(Long.valueOf(String.valueOf(id)));
+    public Optional<User> buscarUsuario(@PathVariable UUID id) {
+        return userRepository.findById(id);
     }
 
 
@@ -35,8 +36,8 @@ public class Controlador {
 
 
     @PutMapping("/{id}")
-    public User atualizarUsuario(@PathVariable Long id, @RequestBody User userAtualizado) {
-        return userRepository.findById(Long.valueOf(String.valueOf(id)))
+    public User atualizarUsuario(@PathVariable UUID id, @RequestBody User userAtualizado) {
+        return userRepository.findById(id)
                 .map(user -> {
                     user.setEmail(userAtualizado.getEmail());
                     return userRepository.save(user);
@@ -46,8 +47,8 @@ public class Controlador {
 
 
     @DeleteMapping("/{id}")
-    public String deletarUsuario(@PathVariable Long id) {
-        userRepository.deleteById(Long.valueOf(String.valueOf(id)));
+    public String deletarUsuario(@PathVariable UUID id) {
+        userRepository.deleteById(id);
         return "Usuário removido com sucesso!";
     }
 }

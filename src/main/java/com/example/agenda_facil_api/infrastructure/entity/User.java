@@ -1,4 +1,4 @@
-package com.example.agenda_facil_api.entity.user;
+package com.example.agenda_facil_api.infrastructure.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -10,7 +10,7 @@ import java.util.UUID;
 
 
 @Entity
-@Table(name = "users")
+@Table(name = "user")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -20,7 +20,9 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+    @Column(name = "email", length = 100)
     private String email;
+    @Column(name = "senha", length = 50)
     private String password;
 
 
