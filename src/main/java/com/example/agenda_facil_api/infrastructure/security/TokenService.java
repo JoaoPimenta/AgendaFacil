@@ -1,11 +1,11 @@
-package com.example.agenda_facil_api.security;
+package com.example.agenda_facil_api.infrastructure.security;
 
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.example.agenda_facil_api.entity.user.User;
+import com.example.agenda_facil_api.infrastructure.entity.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -48,7 +48,7 @@ public class TokenService {
     }
 
     private Instant generateExpirationDate(){
-        return LocalDateTime.now().plusMinutes(10).toInstant(ZoneOffset.of("-3horas"));
+        return LocalDateTime.now().plusMinutes(10).toInstant(ZoneOffset.of(""));
     }
 
 }
